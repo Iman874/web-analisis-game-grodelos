@@ -10,4 +10,4 @@ Route::get('/', function () {
 });
 
 
-Route::post('/api/json/store', [MainController::class, 'store']);
+Route::post('/api/json/store', [MainController::class, 'store'])->withoutMiddleware([VerifyCsrfToken::class]);
