@@ -12,11 +12,14 @@ class MainController extends Controller
         // Ambil semua data JSON dari body request
         $data = $request->all();
 
+        // Ambil id_player pertama (misal hanya 1 player)
+        $idPlayer = $data['player'][0]['id_player'] ?? 'unknown_player';
+
         // Konversi ke string JSON dengan format rapi
         $jsonData = json_encode($data, JSON_PRETTY_PRINT);
 
-        // Buat nama file unik
-        $fileName = 'input_' . now()->format('Ymd_His') . '.json';
+        // Buat nama file berdasarkan id_player
+        $fileName = 'input_' . $idPlayer . '.json';
 
         // Simpan ke folder storage/app/input/
         Storage::put('input/' . $fileName, $jsonData);
@@ -27,5 +30,4 @@ class MainController extends Controller
             'file' => $fileName
         ]);
     }
-
 }
