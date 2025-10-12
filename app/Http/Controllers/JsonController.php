@@ -57,9 +57,13 @@ class JsonController extends Controller
                     }
                 }
             }
+            // Jika tidak ada data waktu, gunakan waktu sekarang
             $lastUploadedAt = $maxMain;
             if ($maxLogin && (!$maxMain || $maxLogin > $maxMain)) {
                 $lastUploadedAt = $maxLogin;
+            }
+            if (!$lastUploadedAt) {
+                $lastUploadedAt = now();
             }
 
             $timestampRow = player_data_timestamp::where('id_player', $idPlayer)->first();
