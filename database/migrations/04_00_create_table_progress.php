@@ -14,6 +14,7 @@ return new class extends Migration
                 $table->string('fk_id_level')->default('');
                 $table->string('nama_progress');
                 $table->integer('jumlah_hadiah_koin');
+                $table->boolean('is_main')->default(false);
                 $table->foreign('fk_id_level')->references('id_level')->on('level')->onDelete('cascade');
                 $table->timestamps();
             });

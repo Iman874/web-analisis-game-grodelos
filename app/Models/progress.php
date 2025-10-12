@@ -14,7 +14,8 @@ class progress extends Model
         'id_progress',
         'fk_id_level',
         'nama_progress',
-        'jumlah_hadiah_koin'
+        'jumlah_hadiah_koin',
+        'is_main'
     ];
 
     public function level()
